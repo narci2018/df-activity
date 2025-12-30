@@ -1,0 +1,59 @@
+const AdminBiz = require('../../../../comm/biz/admin_biz.js');
+const pageHelper = require('../../../../helper/page_helper.js');
+const cloudHelper = require('../../../../helper/cloud_helper.js');
+Page({
+    data: {
+        typeList: [
+            { _id: '1', name: '春游活动', desc: '春季户外活动', createTime: '2024-01-01 10:00:00' },
+            { _id: '2', name: '秋游活动', desc: '秋季户外活动', createTime: '2024-01-01 10:00:00' },
+            { _id: '3', name: '体育比赛', desc: '各类体育竞技活动', createTime: '2024-01-01 10:00:00' }
+        ],
+        isLoad: true,
+        dialogShow: false,
+        dialogContent: '',
+        currentDeleteId: null
+    },
+    
+    onLoad: function(options) {
+        if (!AdminBiz.isAdmin(this)) {
+            wx.showToast({ title: '无权限访问', icon: 'none' });
+            return;
+        }
+    },
+    
+    goToAdd: function() {
+        wx.showToast({ title: '新增功能开发中', icon: 'none' });
+    },
+    
+    goToEdit: function(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.showToast({ title: `编辑ID: ${id}`, icon: 'none' });
+    },
+    
+    deleteType: function(e) {
+        const id = e.currentTarget.dataset.id;
+        const name = e.currentTarget.dataset.name;
+        this.setData({
+            dialogShow: true,
+            dialogContent: `确定删除"${name}"？`,
+            currentDeleteId: id
+        });
+    },
+    
+    handleDialogTap: function(e) {
+        if (e.detail.index === 1) {
+            this.setData({
+                typeList: this.data.typeList.filter(item => item._id !== this.data.currentDeleteId),
+                dialogShow: false
+            });
+            wx.showToast({ title: '删除成功', icon: 'success' });
+        } else {
+            this.setData({ dialogShow: false });
+        }
+    },
+    
+    onPullDownRefresh: function() {
+        wx.stopPullDownRefresh();
+        wx.showToast({ title: '刷新成功', icon: 'success' });
+    }
+});

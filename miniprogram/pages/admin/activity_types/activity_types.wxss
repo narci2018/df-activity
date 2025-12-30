@@ -1,0 +1,237 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background: white;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+.page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+.add-btn {
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 20rpx;
+  padding: 10rpx 20rpx;
+  font-size: 28rpx;
+}
+.search-bar {
+  display: flex;
+  margin-bottom: 30rpx;
+  background: white;
+  border-radius: 25rpx;
+  padding: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.search-input {
+  flex: 1;
+  padding: 15rpx 20rpx;
+  font-size: 28rpx;
+  border: none;
+  background: transparent;
+}
+.search-btn {
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 20rpx;
+  padding: 10rpx 25rpx;
+  font-size: 26rpx;
+  margin-left: 10rpx;
+}
+.type-list {
+  background: white;
+  border-radius: 15rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.list-item:last-child {
+  border-bottom: none;
+}
+.item-info {
+  flex: 1;
+  margin-right: 20rpx;
+}
+.item-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.item-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.item-time {
+  font-size: 24rpx;
+  color: #999;
+}
+.item-actions {
+  display: flex;
+  gap: 10rpx;
+}
+.edit-btn {
+  background: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 10rpx;
+  padding: 8rpx 16rpx;
+  font-size: 24rpx;
+}
+.delete-btn {
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 10rpx;
+  padding: 8rpx 16rpx;
+  font-size: 24rpx;
+}
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+  display: block;
+}
+.empty-add-btn {
+  background: #52c41a;
+  color: white;
+  border: none;
+  border-radius: 25rpx;
+  padding: 15rpx 40rpx;
+  font-size: 28rpx;
+}
+.loading-state {
+  text-align: center;
+  padding: 100rpx 0;
+}
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600rpx;
+  background: white;
+  border-radius: 20rpx;
+  z-index: 1001;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.3);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  width: 60rpx;
+  height: 60rpx;
+  text-align: center;
+  line-height: 60rpx;
+}
+.modal-body {
+  padding: 30rpx;
+}
+.form-item {
+  margin-bottom: 30rpx;
+}
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  font-weight: bold;
+}
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+.form-textarea {
+  width: 100%;
+  padding: 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  height: 150rpx;
+}
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+.modal-btn {
+  padding: 15rpx 30rpx;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  border: none;
+}
+.modal-btn.cancel {
+  background: #f0f0f0;
+  color: #666;
+}
+.modal-btn.confirm {
+  background: #007aff;
+  color: white;
+}
+.modal-btn.delete {
+  background: #ff4d4f;
+  color: white;
+}
+.delete-text {
+  font-size: 28rpx;
+  color: #333;
+}

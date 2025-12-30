@@ -1,0 +1,82 @@
+.container {
+    padding: 20rpx;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+.form-card {
+    background: white;
+    border-radius: 10rpx;
+    padding: 40rpx 30rpx;
+    box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+.form-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40rpx;
+    text-align: center;
+}
+.form-item {
+    margin-bottom: 35rpx;
+}
+.form-label {
+    font-size: 28rpx;
+    color: #333;
+    margin-bottom: 15rpx;
+    font-weight: 500;
+}
+.required {
+    color: #ff3b30;
+    margin-left: 5rpx;
+}
+.form-input {
+    border: 1rpx solid #ddd;
+    border-radius: 8rpx;
+    padding: 20rpx 25rpx;
+    font-size: 28rpx;
+    background: #fafafa;
+}
+.form-input:focus {
+    border-color: #007aff;
+    background: white;
+}
+.form-textarea {
+    border: 1rpx solid #ddd;
+    border-radius: 8rpx;
+    padding: 20rpx 25rpx;
+    font-size: 28rpx;
+    background: #fafafa;
+    height: 150rpx;
+    width: 100%;
+    box-sizing: border-box;
+}
+.form-textarea:focus {
+    border-color: #007aff;
+    background: white;
+}
+.form-actions {
+    margin-top: 50rpx;
+}
+.submit-btn {
+    background: #007aff;
+    color: white;
+    border-radius: 10rpx;
+    font-size: 32rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-weight: bold;
+}
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30rpx;
+    color: #666;
+    z-index: 999;
+}

@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="header">
+    <text class="title">CRUD功能测试页面</text>
+    <button class="add-btn" bindtap="showAddForm">新增</button>
+  </view>
+  
+  <view class="list">
+    <view class="item" wx:for="{{items}}" wx:key="id">
+      <view class="item-content">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-desc">{{item.desc}}</text>
+      </view>
+      <view class="item-actions">
+        <button class="edit-btn" size="mini" bindtap="editItem" data-id="{{item.id}}">编辑</button>
+        <button class="delete-btn" size="mini" bindtap="deleteItem" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 新增/编辑表单 -->
+  <view class="modal" wx:if="{{showForm}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{editingId ? '编辑项目' : '新增项目'}}</text>
+        <text class="close-btn" bindtap="hideForm">×</text>
+      </view>
+      <view class="modal-body">
+        <input class="input" placeholder="请输入名称" value="{{formData.name}}" bindinput="onNameInput"/>
+        <textarea class="textarea" placeholder="请输入描述" value="{{formData.desc}}" bindinput="onDescInput"/>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideForm">取消</button>
+        <button class="save-btn" bindtap="saveItem">保存</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 删除确认 -->
+  <view class="modal" wx:if="{{showDeleteConfirm}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">确认删除</text>
+        <text class="close-btn" bindtap="hideDeleteConfirm">×</text>
+      </view>
+      <view class="modal-body">
+        <text>确定要删除 "{{deleteItemName}}" 吗？</text>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideDeleteConfirm">取消</button>
+        <button class="delete-btn" bindtap="confirmDelete">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

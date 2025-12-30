@@ -1,0 +1,20 @@
+<view class="container">
+    <view class="header">
+        <text class="title">管理快捷入口</text>
+    </view>
+    
+    <view class="modules">
+        <view wx:for="{{modules}}" wx:key="name" class="module">
+            <view class="module-title">{{item.name}}</view>
+            <view class="module-grid">
+                <view wx:for="{{item.items}}" wx:key="name" 
+                      class="module-item" 
+                      bindtap="navigateTo" 
+                      data-url="{{item.url}}">
+                    <image src="/images/icons/{{item.icon}}.png" class="item-icon"></image>
+                    <text class="item-name">{{item.name}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

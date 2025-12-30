@@ -1,0 +1,48 @@
+<view class="container">
+    <view class="form-card">
+        <!-- 标题 -->
+        <view class="form-title">
+            {{isEdit ? '编辑活动类型' : '新增活动类型'}}
+        </view>
+        
+        <!-- 类型名称 -->
+        <view class="form-item">
+            <view class="form-label">
+                类型名称
+                <text class="required">*</text>
+            </view>
+            <input 
+                class="form-input" 
+                placeholder="请输入类型名称" 
+                value="{{name}}" 
+                bindinput="bindInput" 
+                data-key="name"
+            />
+        </view>
+        
+        <!-- 类型描述 -->
+        <view class="form-item">
+            <view class="form-label">类型描述</view>
+            <textarea 
+                class="form-textarea" 
+                placeholder="请输入类型描述（可选）" 
+                value="{{desc}}" 
+                bindinput="bindInput" 
+                data-key="desc"
+                maxlength="200"
+            />
+        </view>
+        
+        <!-- 提交按钮 -->
+        <view class="form-actions">
+            <button class="submit-btn" bindtap="submit">
+                {{isEdit ? '保存修改' : '创建类型'}}
+            </button>
+        </view>
+    </view>
+    
+    <!-- 加载状态 -->
+    <view class="loading-overlay" wx:if="{{!isLoad}}">
+        <text>加载中...</text>
+    </view>
+</view>

@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="top-bar">
+    <text class="title">活动类型管理</text>
+    <button bindtap="showAdd">新增</button>
+  </view>
+  
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="_id">
+      <text>{{item.name}}</text>
+      <view>
+        <button size="mini" bindtap="edit" data-id="{{item._id}}">编辑</button>
+        <button size="mini" bindtap="del" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 新增/编辑弹窗 -->
+  <view wx:if="{{showForm}}" class="modal">
+    <input placeholder="名称" value="{{form.name}}" bindinput="onName"/>
+    <textarea placeholder="描述" value="{{form.desc}}" bindinput="onDesc"/>
+    <button bindtap="save">保存</button>
+    <button bindtap="cancel">取消</button>
+  </view>
+</view>

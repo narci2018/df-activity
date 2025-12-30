@@ -1,0 +1,216 @@
+const App = getApp();
+const Utils = require('../../public/utils.js');
+Page({
+    data: {
+        cur: 'hot',
+        cateList: [], // 改为动态获取
+        vouchList: [],
+        newList: [],
+        hotList: [],
+        bannerList: [],
+        showLoading: true,
+        activityTypesLoaded: false
+    },
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function (options) {
+        this.loadActivityTypes();
+        this.loadVouchList();
+        this.loadNewList();
+        this.loadHotList();
+        this.loadBannerList();
+    },
+    /**
+     * 加载活动类型 - 从数据库动态获取
+     */
+    loadActivityTypes: function () {
+        const that = this;
+        
+        // 先尝试从缓存读取
+        const cacheKey = 'activity_types_cache';
+        const cacheData = wx.getStorageSync(cacheKey);
+        
+        if (cacheData && cacheData.expire > Date.now()) {
+            // 缓存有效，直接使用
+            that.setData({
+                cateList: cacheData.data,
+                activityTypesLoaded: true
+            });
+            return;
+        }
+        
+        // 调用云函数获取活动类型
+        wx.request({
+            url: App.globalData.cloudApiUrl + '/activity/types/list',
+            method: 'GET',
+            success: function (res) {
+                if (res.data.success && res.data.data) {
+                    const types = res.data.data;
+                    
+                    // 更新页面数据
+                    that.setData({
+                        cateList: types,
+                        activityTypesLoaded: true
+                    });
+                    
+                    // 缓存数据（1小时有效期）
+                    wx.setStorageSync(cacheKey, {
+                        data: types,
+                        expire: Date.now() + 3600000
+                    });
+                    
+                    console.log('✅ 活动类型加载成功', types);
+                } else {
+                    // API失败，使用默认数据
+                    that.loadDefaultTypes();
+                }
+            },
+            fail: function (err) {
+                console.error('❌ 加载活动类型失败', err);
+                that.loadDefaultTypes();
+            }
+        });
+    },
+    /**
+     * 加载默认活动类型（向后兼容）
+     */
+    loadDefaultTypes: function () {
+        const defaultTypes = [
+            { id: 1, title: '展览市集' },
+            { id: 2, title: '交友聚会' },
+            { id: 3, title: '运动健康' },
+            { id: 4, title: '休闲娱乐' },
+            { id: 5, title: '儿童亲子' },
+            { id: 6, title: '户外出游' },
+            { id: 7, title: '演出曲艺' },
+            { id: 8, title: '读书会' },
+            { id: 9, title: '公益活动' },
+            { id: 10, title: '学术讲座' },
+            { id: 11, title: '行业活动' },
+            { id: 12, title: '其他活动' }
+        ];
+        
+        this.setData({
+            cateList: defaultTypes,
+            activityTypesLoaded: true
+        });
+        
+        console.log('⚠️ 使用默认活动类型数据');
+    },
+    /**
+     * 加载推荐活动
+     */
+    loadVouchList: function () {
+        const that = this;
+        wx.request({
+            url: App.globalData.cloudApiUrl + '/activity/vouch/list',
+            method: 'GET',
+            success: function (res) {
+                if (res.data.success) {
+                    that.setData({
+                        vouchList: res.data.data || []
+                    });
+                }
+            }
+        });
+    },
+    /**
+     * 加载最新活动
+     */
+    loadNewList: function () {
+        const that = this;
+        wx.request({
+            url: App.globalData.cloudApiUrl + '/activity/new/list',
+            method: 'GET',
+            success: function (res) {
+                if (res.data.success) {
+                    that.setData({
+                        newList: res.data.data || []
+                    });
+                }
+            }
+        });
+    },
+    /**
+     * 加载热门活动
+     */
+    loadHotList: function () {
+        const that = this;
+        wx.request({
+            url: App.globalData.cloudApiUrl + '/activity/hot/list',
+            method: 'GET',
+            success: function (res) {
+                if (res.data.success) {
+                    that.setData({
+                        hotList: res.data.data || []
+                    });
+                }
+            }
+        });
+    },
+    /**
+     * 加载Banner
+     */
+    loadBannerList: function () {
+        const that = this;
+        wx.request({
+            url: App.globalData.cloudApiUrl + '/banner/list',
+            method: 'GET',
+            success: function (res) {
+                if (res.data.success) {
+                    that.setData({
+                        bannerList: res.data.data || []
+                    });
+                }
+            }
+        });
+    },
+    /**
+     * 跳转页面
+     */
+    url: function (e) {
+        const { type, url } = e.currentTarget.dataset;
+        const fullUrl = url;
+        
+        if (type === 'relaunch') {
+            wx.reLaunch({
+                url: fullUrl
+            });
+        } else {
+            wx.navigateTo({
+                url: fullUrl
+            });
+        }
+    },
+    /**
+     * 切换分类
+     */
+    switchTab: function (e) {
+        const cur = e.currentTarget.dataset.cur;
+        this.setData({ cur });
+    },
+    /**
+     * 下拉刷新
+     */
+    onPullDownRefresh: function () {
+        this.loadActivityTypes();
+        this.loadVouchList();
+        this.loadNewList();
+        this.loadHotList();
+        this.loadBannerList();
+        
+        setTimeout(() => {
+            wx.stopPullDownRefresh();
+        }, 1000);
+    },
+    /**
+     * 分享
+     */
+    onShareAppMessage: function () {
+        return {
+            title: '活动报名平台',
+            path: '/pages/default/index/default_index'
+        };
+    }
+});

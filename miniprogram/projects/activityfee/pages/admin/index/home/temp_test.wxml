@@ -1,0 +1,9 @@
+<view style="padding: 40rpx; background: red; color: white; text-align: center;">
+    <view style="font-size: 40rpx;">测试按钮</view>
+    <view style="margin-top: 20rpx;">
+        <button style="width: 80%;" bindtap="testGo">点击测试跳转</button>
+    </view>
+    <view style="margin-top: 20rpx; font-size: 24rpx;">
+        如果点击后无反应，说明JS方法有问题
+    </view>
+</view>

@@ -1,0 +1,39 @@
+<view class="container">
+    <!-- 顶部操作栏 -->
+    <view class="top-bar">
+        <view class="page-title">活动类型管理</view>
+        <button class="add-btn" bindtap="goToAdd">新增类型</button>
+    </view>
+    
+    <!-- 类型列表 -->
+    <view class="type-list" wx:if="{{isLoad}}">
+        <view class="list-item" wx:for="{{typeList}}" wx:key="_id">
+            <view class="item-info">
+                <view class="item-name">{{item.name}}</view>
+                <view class="item-desc">{{item.desc || '暂无描述'}}</view>
+                <view class="item-time">创建时间：{{item.createTime}}</view>
+            </view>
+            <view class="item-actions">
+                <button class="edit-btn" size="mini" bindtap="goToEdit" data-id="{{item._id}}" data-name="{{item.name}}">编辑</button>
+                <button class="delete-btn" size="mini" bindtap="deleteType" data-id="{{item._id}}" data-name="{{item.name}}">删除</button>
+            </view>
+        </view>
+        
+        <!-- 空状态 -->
+        <view class="empty-state" wx:if="{{typeList.length == 0}}">
+            <image src="/images/empty.png" class="empty-icon" mode="aspectFit"></image>
+            <text class="empty-text">暂无活动类型</text>
+            <button class="empty-add-btn" bindtap="goToAdd">立即添加</button>
+        </view>
+    </view>
+    
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{!isLoad}}">
+        <mp-loading loading="{{true}}" text="加载中..."></mp-loading>
+    </view>
+    
+    <!-- 确认对话框 -->
+    <mp-dialog id="mp-dialog" type="confirm" title="确认" show="{{dialogShow}}" bindbuttontap="handleDialogTap">
+        <view>{{dialogContent}}</view>
+    </mp-dialog>
+</view>

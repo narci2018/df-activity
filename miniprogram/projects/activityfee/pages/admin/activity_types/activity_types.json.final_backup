@@ -1,0 +1,14 @@
+{
+  "usingComponents": {
+    "mp-dialog": "/miniprogram/cmpts/public/dialog/dialog_cmpt",
+    "mp-loading": "/miniprogram/cmpts/public/loading/loading_cmpt",
+    "mp-empty": "/miniprogram/cmpts/public/empty/empty_cmpt",
+    "mp-icon": "/miniprogram/cmpts/public/icon/icon_cmpt"
+  },
+  "navigationBarTitleText": "活动类型管理",
+  "navigationBarBackgroundColor": "#007aff",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true
+}
